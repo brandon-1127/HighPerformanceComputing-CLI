@@ -1,5 +1,6 @@
 import argparse
 from dispatch.local_engine import process_locally
+from dispatch.aws_dispatcher import dispatch_to_aws
 
 def main():
     # 1. set up parser
@@ -17,7 +18,7 @@ def main():
     print(f"🛠️ Preparing to process {len(args.input_files)} files")
 
     if args.cloud:
-        print("☁️ Cloud mode activated!")
+        dispatch_to_aws(args.input_files)
     else:
         process_locally(args.input_files)
 
